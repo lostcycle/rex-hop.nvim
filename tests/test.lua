@@ -1,6 +1,6 @@
 local directions = { h = "left", j = "down", k = "up", l = "right" }
 local bindings, current, moves = {}, nil, {}
-_G.rex = {
+local mock_rex = {
   bind = function(key, fn)
     assert(not bindings[key], "Duplicate Rex binding for " .. key)
     bindings[key] = fn
@@ -21,7 +21,9 @@ _G.rex = {
     end,
   },
 }
-dofile("rex.lua")
+local configure = assert(loadfile("rex.lua"), "Cannot load rex.lua")
+setfenv(configure, { rex = mock_rex, pairs = pairs, pcall = pcall })
+configure()
 assert(vim.tbl_count(bindings) == 4, "Expected four Rex bindings")
 for key, direction in pairs(directions) do
   local press = bindings["ctrl+" .. key]

@@ -5,7 +5,7 @@ the keys visit splits first. At an edge, Rex takes over. In a shell, Rex
 moves directly between panes. No setup call or dependencies beyond Neovim
 0.10+ and Rex with its CLI on PATH.
 
-![Illustrated demo of Ctrl-l moving across two Neovim splits into Rex and Ctrl-h moving back](.github/demo.gif)
+![Illustrated demo of Ctrl-l moving from Neo-tree through rex.lua into Rex and Ctrl-h moving back](.github/demo.gif)
 
 ## Install
 
