@@ -1,5 +1,7 @@
 # rex-hop.nvim
 
+[Demo and installation guide](https://lostcycle.github.io/rex-hop.nvim/)
+
 Use Ctrl-h/j/k/l to move left, down, up and right. In Neovim normal mode,
 the keys visit splits first. At an edge, Rex takes over. In a shell, Rex
 moves directly between panes. No setup call or dependencies beyond Neovim

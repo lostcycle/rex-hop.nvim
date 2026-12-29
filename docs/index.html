@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rex-hop.nvim — Neovim split and Rex terminal pane navigation</title>
+<meta name="description" content="Use Ctrl-h/j/k/l to move between Neovim splits and Rex terminal panes. Watch the demo and install rex-hop.nvim with lazy.nvim and one line in Rex.">
+<link rel="canonical" href="https://lostcycle.github.io/rex-hop.nvim/">
+<link rel="icon" href="icon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="rex-hop.nvim — Neovim and Rex pane navigation">
+<meta property="og:description" content="Move from Neo-tree through your code to the Rex shell next door with two presses of Ctrl-l.">
+<meta property="og:url" content="https://lostcycle.github.io/rex-hop.nvim/">
+<meta property="og:image" content="https://lostcycle.github.io/rex-hop.nvim/preview.png">
+<meta property="og:image:alt" content="Neo-tree, rex.lua and a Rex shell side by side">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "rex-hop.nvim",
+  "url": "https://lostcycle.github.io/rex-hop.nvim/",
+  "description": "Neovim plugin for moving between editor splits and Rex terminal panes with Ctrl-h/j/k/l.",
+  "programmingLanguage": "Lua",
+  "runtimePlatform": "Neovim 0.10+ and Rex",
+  "codeRepository": "https://github.com/lostcycle/rex-hop.nvim",
+  "license": "https://opensource.org/license/mit",
+  "author": {"@type":"Person","name":"lostcycle","url":"https://github.com/lostcycle"},
+  "image": "https://lostcycle.github.io/rex-hop.nvim/preview.png"
+}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="./"><img src="icon.svg" width="31" height="31" alt="">rex-hop.nvim</a>
+<nav><a href="#install">Install</a><a href="https://github.com/lostcycle/rex-hop.nvim">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<h1>Move between Neovim splits<br> and <em>Rex terminal panes.</em></h1>
+<p>In normal mode, move through splits first. At the edge of the editor, the same keys take you into the next Rex pane.</p>
+<div class="keys" aria-label="Navigation shortcuts"><kbd>ctrl</kbd> + <kbd>h ←</kbd><kbd>j ↓</kbd><kbd>k ↑</kbd><kbd>l →</kbd></div>
+</section>
+<figure>
+<video src="demo.mp4" controls muted loop playsinline preload="none" width="1200" height="520" poster="preview.png" aria-label="Illustrated navigation demo" aria-describedby="route"><a href="demo.mp4">Watch demo</a></video>
+<figcaption id="route">Press <b>ctrl l</b> twice to go from Neo-tree through the editor to the shell. Press <b>ctrl h</b> twice to get back.</figcaption>
+</figure>
+<section id="install">
+<h2>Install rex-hop.nvim</h2>
+<p>You’ll need Neovim 0.10 or newer and the <a href="https://www.superlogical.com/rex/docs/installation">Rex CLI</a> on your PATH.</p>
+<h3>1. Add the lazy.nvim plugin</h3>
+<p>Paste this entry into your plugin list, then run <code>:Lazy sync</code>.</p>
+<pre><code>{ "lostcycle/rex-hop.nvim", lazy = false },</code></pre>
+<h3>2. Load the Rex companion</h3>
+<p>Remove conflicting ctrl h/j/k/l bindings in Rex settings and config. Add this line to <code>~/.config/rex/init.lua</code> for a default lazy.nvim installation.</p>
+<pre><code>dofile(os.getenv("HOME") .. "/.local/share/nvim/lazy/rex-hop.nvim/rex.lua")</code></pre>
+<details><summary>Using a custom plugin directory?</summary><p>Run this in Neovim and use the result as the path inside <code>dofile</code>.</p>
+<pre><code>:lua print(require("lazy.core.config").plugins["rex-hop.nvim"].dir .. "/rex.lua")</code></pre></details>
+<h3>3. Reload Rex</h3>
+<pre><code>rex config check &amp;&amp; rex config reload</code></pre>
+<p>Restart Neovim inside Rex. Put a shell to the right of the editor, then press <code>ctrl l</code> from the rightmost split to focus it.</p>
+</section>
+<section class="notes"><h2>Which shortcuts change?</h2>
+<p>When Neovim is in the foreground, Rex passes the keys through. The plugin maps them in normal mode only. In a shell, the same shortcuts move between panes, replacing commands such as <code>ctrl l</code> to clear the screen.</p>
+<p>Using vim-tmux-navigator too? <a href="https://github.com/lostcycle/rex-hop.nvim#install">Avoid overlapping mappings</a>. SSH and nested multiplexers are outside the tested setup.</p></section>
+</main>
+<footer><span>MIT · <a href="https://github.com/lostcycle">lostcycle</a></span><a href="https://github.com/lostcycle/rex-hop.nvim/issues">Report an issue ↗</a></footer>
+<script>
+const video = document.querySelector('video');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {});
+if (navigator.clipboard) document.querySelectorAll('pre').forEach(pre => {
+  const button = document.createElement('button');
+  button.textContent = 'Copy';
+  button.setAttribute('aria-live', 'polite');
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(pre.querySelector('code').textContent);
+      button.textContent = 'Copied';
+    } catch { button.textContent = 'Select manually'; }
+    setTimeout(() => button.textContent = 'Copy', 2000);
+  };
+  pre.append(button);
+});
+</script>
+</body>
+</html>
