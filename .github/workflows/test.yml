@@ -12,6 +12,11 @@ jobs:
         with:
           persist-credentials: false
       - uses: jdx/mise-action@v3
+      - name: Enable the Selene binary from the release archive
+        run: |
+          root=$(mise where github:Kampfkarren/selene)
+          find "$root" -type f -name selene -exec chmod u+x {} +
+          selene --version
       - run: just lint
       - name: Install Rex CLI
         run: |
