@@ -1,0 +1,22 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  navigation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@v3
+      - run: just lint
+      - name: Install Rex CLI
+        run: |
+          curl -fsSL https://pkgs.superlogical.com/rex/install.sh -o "$RUNNER_TEMP/install-rex.sh"
+          sh "$RUNNER_TEMP/install-rex.sh" --user
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: just test
+      - run: just integration
